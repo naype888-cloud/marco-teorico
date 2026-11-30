@@ -1,0 +1,15 @@
+{"nota": "universo Nx×Ny×Nz = 2M+1 por eje; core saturante 343 sitios (7x7x7, |x|,|y|,|z|<=3); libres = Nx*Ny*Nz - 343; ladrillo NRS3 = 1x1x1", "cajas": [
+{"Nx": 7, "Ny": 7, "Nz": 7, "cubico": true, "sitios_totales": 343, "core_343": 343, "libres": 0},
+{"Nx": 9, "Ny": 9, "Nz": 9, "cubico": true, "sitios_totales": 729, "core_343": 343, "libres": 386},
+{"Nx": 11, "Ny": 11, "Nz": 11, "cubico": true, "sitios_totales": 1331, "core_343": 343, "libres": 988},
+{"Nx": 13, "Ny": 13, "Nz": 13, "cubico": true, "sitios_totales": 2197, "core_343": 343, "libres": 1854},
+{"Nx": 15, "Ny": 15, "Nz": 15, "cubico": true, "sitios_totales": 3375, "core_343": 343, "libres": 3032},
+{"Nx": 17, "Ny": 17, "Nz": 17, "cubico": true, "sitios_totales": 4913, "core_343": 343, "libres": 4570},
+{"Nx": 19, "Ny": 19, "Nz": 19, "cubico": true, "sitios_totales": 6859, "core_343": 343, "libres": 6516},
+{"Nx": 21, "Ny": 21, "Nz": 21, "cubico": true, "sitios_totales": 9261, "core_343": 343, "libres": 8918},
+{"Nx": 23, "Ny": 23, "Nz": 23, "cubico": true, "sitios_totales": 12167, "core_343": 343, "libres": 11824},
+{"Nx": 25, "Ny": 25, "Nz": 25, "cubico": true, "sitios_totales": 15625, "core_343": 343, "libres": 15282},
+{"Nx": 27, "Ny": 27, "Nz": 27, "cubico": true, "sitios_totales": 19683, "core_343": 343, "libres": 19340},
+{"Nx": 29, "Ny": 29, "Nz": 29, "cubico": true, "sitios_totales": 24389, "core_343": 343, "libres": 24046},
+{"Nx": 31, "Ny": 31, "Nz": 31, "cubico": true, "sitios_totales": 29791, "core_343": 343, "libres": 29448}
+]}

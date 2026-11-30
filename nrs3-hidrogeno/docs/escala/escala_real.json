@@ -1,0 +1,14 @@
+{
+"version":2,
+"escala_ladrillo":{"paso_m":1.616255e-35,"angstrom_en_celdas":6.187142e24,"radio_bohr_en_celdas":3.274095e24,"radio_proton_en_celdas":5.203387e19,"compton_electron_en_celdas":2.389222e22,"duracion_paso_s":5.391246e-44},
+"escala_ladrillo_estado":"decision_del_usuario: el ladrillo es del orden de lP (piso de resolucion); mucho menor que el nucleo y que el electron. El valor exacto del paso no esta fijado: aqui a = lP como cota inferior.",
+"escala_alternativa_compton":{"paso_m":3.861593e-13,"angstrom_en_celdas":2.589605e2,"radio_bohr_en_celdas":1.370360e2,"radio_proton_en_celdas":2.177858e-3,"compton_electron_en_celdas":1.000000e0,"duracion_paso_s":1.288089e-21},
+"escala_alternativa_estado":"alternativa NO adoptada: paso con tope c, a = hbar/(m_e c) = 3.86e-13 m, MAYOR que el nucleo; contradice ladrillo << nucleo.",
+"lP_m":1.616255e-35,
+"visualizacion":{"voxel_A":0.191440,"voxel_en_celdas_lP":1.184467e24,"estado":"FACTOR DE VISUALIZACION declarado, no escala fisica: un voxel de pantalla agrupa ~1e24 ladrillos"},
+"moleculas":[
+{"molecula":"H2O","enlace_A":0.957200,"angulo_grados":104.520000,"enlace_en_celdas_lP":5.922333e24,"atomos_pantalla":[{"el":"O","sitio":[0,0,0]},{"el":"H","sitio":[4,3,0]},{"el":"H","sitio":[-4,3,0]}],"en_pantalla":{"enlace1_A":0.957200,"enlace2_A":0.957200,"angulo_grados":106.260205},"fuente":"CRC/NIST (dato de laboratorio); sitios de pantalla de GeometriaEnteros.lean"},
+{"molecula":"CO2","enlace_A":1.160000,"angulo_grados":180.000000,"enlace_en_celdas_lP":7.177085e24,"atomos_pantalla":[{"el":"C","sitio":[0,0,0]},{"el":"O","sitio":[6,0,0]},{"el":"O","sitio":[-6,0,0]}],"en_pantalla":{"enlace1_A":1.148640,"enlace2_A":1.148640,"angulo_grados":180.000000},"fuente":"NIST CCCBDB (dato de laboratorio); sitios de pantalla"},
+{"molecula":"O3","enlace_A":1.271700,"angulo_grados":116.780000,"enlace_en_celdas_lP":7.868189e24,"atomos_pantalla":[{"el":"O","sitio":[0,0,0]},{"el":"O","sitio":[-6,-2,2]},{"el":"O","sitio":[2,-2,-6]}],"en_pantalla":{"enlace1_A":1.269869,"enlace2_A":1.269869,"angulo_grados":117.035692},"fuente":"NIST CCCBDB (dato de laboratorio); sitios de pantalla de GeometriaEnteros.lean"}
+]
+}

@@ -1,0 +1,31 @@
+<!-- TARJETA COMÚN "ESCALA Y ESTADO" — idéntica en todas las páginas.
+     Placeholders: {{d}} = lado de la caja por eje (= dimensión de Hilbert d); {{Z}} = número atómico de la página.
+     Las cifras salen de docs/escala/escala_real.json (v2) y constantes.json; no se teclean a mano.
+     Texto redactado por Claude (sesión de la cuenta); citas = archivo + declaración Lean (nrs3-hidrogeno, local). -->
+<div class="escala-estado-card" id="escala-estado"
+     style="border:1px solid var(--card-border, rgba(53,221,255,.28)); border-radius:10px; padding:10px 12px; font-size:11.5px; line-height:1.5; color:#cbd5e1;">
+  <div style="font-weight:700; letter-spacing:.04em; margin-bottom:6px;">ESCALA Y ESTADO</div>
+
+  <div><b>Dimensión.</b> d = {{d}} por eje: la dimensión del cubo y la de Hilbert son la misma d. La caja es espacio 3D y espacio de fases a la vez.</div>
+  <div><b>Medida.</b> Una sola: el paso T<sub>d</sub>P<sub>d</sub> (avanzar una posición en una dimensión). Toda longitud de esta página se cuenta en pasos.</div>
+  <div><b>Registro físico.</b> El ladrillo es del orden de ℓ<sub>P</sub> (piso de resolución); el valor exacto del paso no está fijado.
+    <span class="estado" data-estado="propuesto">propuesto</span>
+    <span style="color:#94a3b8;">(campo <code>resolution</code> de <code>PhysicalStep</code>, Puente/D50g.lean)</span></div>
+  <div><b>Registro de pantalla.</b> Factor de visualización: 1 voxel = 0.19144 Å = 1.18×10<sup>24</sup> ladrillos. Å y ℓ<sub>P</sub> son conversiones a unidades de laboratorio, no una segunda medida.
+    <span class="estado" data-estado="dato_laboratorio">conversión</span></div>
+  <div><b>c.</b> La c de este sistema es cap = ħ/(m a), la de cada sistema; la c de laboratorio es solo el límite del sistema absoluto.
+    <span class="estado" data-estado="probado_lean">cap = ħ/(m a): probado</span>
+    <span class="estado" data-estado="propuesto">c del sistema = c de laboratorio: propuesto</span>
+    <span style="color:#94a3b8;">(<code>cap_eq_c_iff</code>, Escala.lean; premisa de D46)</span></div>
+
+  <div style="margin-top:8px; font-weight:700;">Qué está probado y qué no</div>
+  <ul style="margin:4px 0 0 16px; padding:0;">
+    <li><span class="estado" data-estado="probado_lean">probado en Lean</span> Hardy en ℤ³ con constante 1/4, con el núcleo cruzable (<code>hardy_entero</code>, HardyEntero.lean).</li>
+    <li><span class="estado" data-estado="probado_lean">probado en Lean</span> Para el hidrógeno monoelectrónico, el límite de las cajas está acotado: −0.5012 ≤ E<sub>∞</sub> ≤ −0.4990 a paso a₀/5 con peso de núcleo w = 119/50 (<code>limitE_sandwich</code>, CertificadoUpFinal.lean) y E<sub>∞</sub> ≥ −0.505 a paso a₀/137 con el mismo w (<code>limitE_ge_compton</code>); con w derivado = 3 ln(2+√3) − π/2 las cotas se transfieren algo más flojas (<code>DerivarW.lean</code>); la energía de una caja finita de d dado es mayor o igual que ese límite.</li>
+    <li><span class="estado" data-estado="probado_lean">probado en Lean</span> Dos bloques sin ningún paso de eje entre ellos suman su energía exactamente; los que se tocan pagan solo en las aristas comunes (<code>energyE_add_of_not_connected</code>, Lego.lean; una partícula).</li>
+    <li><span class="estado" data-estado="probado_lean">probado en Lean</span> Desde d ≥ 4 cada paso cuesta tiempo propio positivo y un presupuesto finito permite finitos pasos (<code>steps_le_of_budget</code>, Puente/D50g.lean).</li>
+    <li><span class="estado" data-estado="numerico">numérico</span> Energía de la caja finita de d = {{d}}; extrapolaciones a a → ℓ<sub>P</sub>.</li>
+    <li><span class="estado" data-estado="propuesto">propuesto</span> Ocupación de los electrones de Z = {{Z}} (slots 2s/2p; los ↓ de Z = 9, 10 son propuestos), repulsión Coulomb entre electrones, y que este cubito sea la medida de cualquier sistema.</li>
+    <li><span class="estado" data-estado="dato_laboratorio">dato de laboratorio</span> Longitudes de enlace y ángulos (CRC/NIST), no los deriva el corpus.</li>
+  </ul>
+</div>

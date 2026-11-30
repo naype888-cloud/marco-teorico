@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS^N³ Dark</title>
+<meta name="description" content="1 − Ω_b: the part of the universe light does not resolve, the interior of the volumetric quantum of RS^N³, against the measured baryon density.">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+/* Layout: one instrument column — control strip on top, live readouts, three linked plots, then the Lean ledger and the static figures. */
+:root {
+  --bg: #fcfcfb; --panel: #ffffff; --fg: #0b0b0b; --mut: #52514e; --line: #e4e3df;
+  --accent: #2a78d6; --warm: #eb6834; --ok: #1f7a4d; --code: #f1f0ec;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111110; --panel: #191918; --fg: #f2f1ee; --mut: #c4c3bf; --line: #2c2b29;
+  --accent: #5b9be6; --warm: #f08a5d; --ok: #5cc98f; --code: #1f1f1d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111110; --panel: #191918; --fg: #f2f1ee; --mut: #c4c3bf; --line: #2c2b29;
+  --accent: #5b9be6; --warm: #f08a5d; --ok: #5cc98f; --code: #1f1f1d; color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+.meta a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
+h2 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 600 .74rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+header { display: grid; gap: 10px; }
+.formula { font-family: var(--mono); font-size: 1.05rem; color: var(--accent); }
+.mut { color: var(--mut); }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+
+.controls { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.ctl-row label { font-weight: 600; }
+input[type="range"] { flex: 1 1 320px; min-width: 0; accent-color: var(--accent); }
+.sval { font-family: var(--mono); font-variant-numeric: tabular-nums; min-width: 12ch; }
+button, .seg label { font: 600 .9rem var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover, .seg label:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible + label, input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; gap: 6px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ro { background: var(--panel); padding: 12px 14px; display: grid; gap: 2px; min-width: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ro .k { font: 600 .72rem var(--mono); color: var(--mut); letter-spacing: .04em; }
+.ro .v { font: 500 1.05rem var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ro .u { font-size: .8rem; color: var(--mut); overflow-wrap: anywhere; }
+.ro.check .v { color: var(--ok); }
+
+.plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 18px; }
+.plot { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 0; }
+.plot .cap { font: .78rem var(--mono); color: var(--mut); padding: 2px 6px 6px; overflow-wrap: anywhere; }
+.plot .chart { width: 100%; height: 340px; }
+.plot.wide { grid-column: 1 / -1; }
+
+.ledger { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mut); }
+tr:last-child td { border-bottom: 0; }
+td.name { font-family: var(--mono); font-size: .82rem; color: var(--accent); white-space: nowrap; }
+.pill { font: 600 .72rem var(--mono); color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font: .82rem var(--mono); color: var(--mut); }
+
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.figs figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.figs img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.figs figcaption { font-size: .82rem; color: var(--mut); padding: 6px 4px 2px; }
+.note { border-left: 3px solid var(--warm); padding: 4px 0 4px 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">RS^N³ · Dark</div>
+    <h1>What light does not resolve: 1 − Ω<sub>b</sub></h1>
+    <p class="formula">omegaPi = (δ∞ / (1 + δ∞)) · e<sup>−1/(1+δ∞)</sup> = 0.0495437…</p>
+    <p>For any pair of non-commuting Hermitian observables on a complex Hilbert space with axes x, y, z of
+      dimension at least 4, the photon spectrum carries a quantum of irresolvability: the volumetric quantum
+      𝒱 = δ(dx) δ(dy) δ(dz). Light resolves everything but that quantum. What it resolves is what we see and
+      measure, Ω<sub>b</sub>; what it does not resolve, 1 − Ω<sub>b</sub>, is the interior of the volumetric quantum.
+      It is dark because light does not resolve it there, not because it is empty.</p>
+    <div class="meta"><a href="https://github.com/naype888-cloud/nrs3-dark">Lean source</a>
+      <a href="https://github.com/naype888-cloud/nava-robertson-schrodinger">base repository (RS^N, RS^N³)</a></div>
+  </header>
+
+  <section class="controls" aria-label="Controls">
+    <div class="ctl-row"><label for="dx">dx</label><input id="dx" type="range" min="2" max="60" step="1" value="4"><span class="sval" id="dxv"></span></div>
+    <div class="ctl-row"><label for="dy">dy</label><input id="dy" type="range" min="2" max="60" step="1" value="4"><span class="sval" id="dyv"></span></div>
+    <div class="ctl-row"><label for="dz">dz</label><input id="dz" type="range" min="2" max="60" step="1" value="4"><span class="sval" id="dzv"></span></div>
+  </section>
+
+  <section class="readouts" aria-live="polite">
+    <div class="ro"><span class="k">δ(dx) · δ(dy) · δ(dz)</span><span class="v" id="ro-d"></span><span class="u">δ(d) = C_N(d) − 1</span></div>
+    <div class="ro"><span class="k">𝒱 = volQuantum</span><span class="v" id="ro-v"></span><span class="u" id="ro-vu"></span></div>
+    <div class="ro"><span class="k">omegaPi (from π)</span><span class="v" id="ro-o"></span><span class="u">what light resolves</span></div>
+    <div class="ro check"><span class="k">1 − omegaPi</span><span class="v" id="ro-dark"></span><span class="u">what light does not resolve</span></div>
+    <div class="ro"><span class="k">Planck · distance</span><span class="v" id="ro-p"></span><span class="u" id="ro-pu"></span></div>
+  </section>
+
+  <section class="plots">
+    <div class="plot"><div class="cap">Three fronts against omegaPi. Bars: the 1σ error of each instrument.</div><div class="chart" id="fronts"></div></div>
+    <div class="plot"><div class="cap">δ(d) per axis, its Szegő ceiling δ∞, and the axes of the cube.</div><div class="chart" id="delta"></div></div>
+    <div class="plot wide"><div class="cap">The universe split by resolution: Ω_b resolved by light, 1 − Ω_b the interior of the volumetric quantum.</div><div class="chart" id="split" style="height:150px"></div></div>
+  </section>
+
+  <p class="note">omegaPi is fixed by the theorem: everything light resolves is Ω<sub>b</sub>, everything it does
+    not resolve is 1 − Ω<sub>b</sub>, and every observation records the same value. The bars are the error of each
+    instrument. DESI sits further out because of its higher H₀; its ω<sub>b</sub> is the BBN value, close to the others.</p>
+
+  <section>
+    <h2>Each value and its Lean statement</h2>
+    <div class="ledger"><table>
+      <thead><tr><th>Statement</th><th>Lean</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>1 − 1/C_N^∞ = δ∞ / (1 + δ∞)</td><td class="name">gPi_eq_deltaInf</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>omegaPi = (δ∞/(1+δ∞)) e^{−1/(1+δ∞)}</td><td class="name">omegaPi_eq_deltaInf</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>0.0495436788 &lt; omegaPi &lt; 0.049543679</td><td class="name">omegaPi_gt, omegaPi_lt</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>Planck 2018, 1σ: omegaPi inside the Ω_b box</td><td class="name">omegaPi_mem_planck</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>LUNA 2020 with Planck h, 1σ</td><td class="name">omegaPi_mem_luna</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>DESI 2024 BAO + BBN, 2σ</td><td class="name">omegaPi_mem_desi</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>Planck Ω_b: 0.949 &lt; 1 − Ω_b &lt; 0.952</td><td class="name">darkFraction_planck</td><td><span class="pill">proved</span></td></tr>
+        <tr><td>from 4×4×4: 0 &lt; 𝒱 &lt; δ∞³, omegaPi in the Planck box, 1 − omegaPi &gt; 0</td><td class="name">nrs3_dark</td><td><span class="pill">proved</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // C_N² in closed form (Physlib LongChainLimit.cNavaSqForm at n = N + 1)
+  function C2(N) {
+    if (N <= 3) return 1;
+    const n = N + 1, x = Math.PI / n, s = Math.sin(x) / x;
+    return 2 * (1 - 2 / n) / Math.cos(x) ** 2 * ((Math.PI ** 2 * s * s + 2 * Math.sin(x) ** 2) / 6 - 1);
+  }
+  const delta = N => Math.sqrt(C2(N)) - 1;
+  const Cinf = Math.sqrt(Math.PI ** 2 / 3 - 2), dInf = Cinf - 1;
+  const omegaPi = (1 - 1 / Cinf) * Math.exp(-1 / Cinf);
+  const fronts = [
+    { name: "CMB · Planck 2018", w: 0.02237, sw: 0.00015, h: 0.6736, sh: 0.0054 },
+    { name: "BBN · LUNA 2020", w: 0.02233, sw: 0.00036, h: 0.6736, sh: 0.0054 },
+    { name: "BAO · DESI 2024", w: 0.02218, sw: 0.00055, h: 0.6852, sh: 0.0062 }
+  ].map(f => { const O = f.w / (f.h * f.h); return Object.assign(f, { O, sO: O * Math.hypot(f.sw / f.w, 2 * f.sh / f.h) }); });
+  const cfg = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d"] };
+  function layout(xt, yt, extra) {
+    const fg = css("--fg"), mut = css("--mut"), line = css("--line");
+    const ax = t => ({ title: { text: t, font: { color: fg, size: 12 } }, gridcolor: line, zerolinecolor: line, linecolor: mut, tickfont: { color: mut, size: 11 } });
+    return Object.assign({ paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: { family: "system-ui, sans-serif", color: fg },
+      margin: { l: 70, r: 20, t: 10, b: 50 }, xaxis: ax(xt), yaxis: ax(yt), showlegend: true,
+      legend: { orientation: "h", y: -0.25, font: { size: 11, color: fg } } }, extra || {});
+  }
+  function draw() {
+    const acc = css("--accent"), warm = css("--warm"), ok = css("--ok"), mut = css("--mut");
+    const dx = +$("dx").value, dy = +$("dy").value, dz = +$("dz").value;
+    const k = 1;
+    $("dxv").textContent = dx; $("dyv").textContent = dy; $("dzv").textContent = dz;
+    const ds = [delta(dx), delta(dy), delta(dz)], V = ds[0] * ds[1] * ds[2];
+    $("ro-d").textContent = ds.map(d => d.toFixed(5)).join(" · ");
+    $("ro-v").textContent = V.toExponential(4);
+    $("ro-vu").textContent = V > 0 ? "positive · below δ∞³ = " + (dInf ** 3).toExponential(3) : "zero: an axis has 2 or 3";
+    $("ro-o").textContent = omegaPi.toFixed(9);
+    $("ro-dark").textContent = (1 - omegaPi).toFixed(9);
+    const P = fronts[0], dist = Math.abs(omegaPi - P.O) / (P.sO * k);
+    $("ro-p").textContent = dist.toFixed(2) + " σ";
+    $("ro-pu").textContent = "centre " + P.O.toFixed(5) + " ± " + (P.sO * k).toFixed(5);
+
+    Plotly.react("fronts", [
+      { type: "scatter", mode: "markers", name: "measured Ω_b ± 1σ", y: fronts.map(f => f.name), x: fronts.map(f => f.O),
+        error_x: { type: "data", array: fronts.map(f => f.sO * k), color: acc, thickness: 2, width: 6 }, marker: { color: acc, size: 9 },
+        hovertemplate: "%{y}<br>Ω_b = %{x:.5f}<extra></extra>" },
+      { type: "scatter", mode: "lines", name: "omegaPi (from π)", x: [omegaPi, omegaPi], y: [fronts[0].name, fronts[2].name],
+        line: { color: warm, width: 2, dash: "dash" }, hoverinfo: "skip" }
+    ], layout("Ω_b", "", { margin: { l: 130, r: 20, t: 10, b: 50 }, xaxis: Object.assign(layout("Ω_b", "").xaxis, { range: [0.0425, 0.0535] }) }), cfg);
+
+    const Ns = []; for (let N = 2; N <= 60; N++) Ns.push(N);
+    Plotly.react("delta", [
+      { type: "scatter", mode: "lines", name: "δ(d)", x: Ns, y: Ns.map(delta), line: { color: acc, width: 2 } },
+      { type: "scatter", mode: "lines", name: "δ∞ (Szegő, never reached)", x: [2, 60], y: [dInf, dInf], line: { color: mut, dash: "dot" } },
+      { type: "scatter", mode: "markers+text", name: "axes x, y, z", x: [dx, dy, dz], y: ds, text: ["x", "y", "z"], textposition: "top center",
+        marker: { color: warm, size: 10 }, textfont: { color: warm } }
+    ], layout("d (dimension of the axis)", "δ(d)"), cfg);
+
+    Plotly.react("split", [
+      { type: "bar", orientation: "h", name: "Ω_b · resolved by light", x: [omegaPi], y: [""], marker: { color: warm },
+        hovertemplate: "Ω_b = %{x:.7f}<extra></extra>" },
+      { type: "bar", orientation: "h", name: "1 − Ω_b · interior of the volumetric quantum", x: [1 - omegaPi], y: [""], marker: { color: css("--fg") },
+        hovertemplate: "1 − Ω_b = %{x:.7f}<extra></extra>" }
+    ], layout("fraction of the universe", "", { barmode: "stack", margin: { l: 20, r: 20, t: 6, b: 40 }, legend: { orientation: "h", y: -0.6, font: { size: 11, color: css("--fg") } } }), cfg);
+  }
+  ["dx", "dy", "dz"].forEach(id => $(id).addEventListener("input", draw));
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
