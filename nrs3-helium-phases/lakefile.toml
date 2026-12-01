@@ -1,0 +1,13 @@
+name = "NRS3HeliumPhases"
+defaultTargets = ["NRS3HeliumPhases"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.35.0"
+
+[[lean_lib]]
+name = "NRS3HeliumPhases"
