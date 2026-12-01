@@ -10,8 +10,14 @@ Por completación de cuadrados en `1 / R^6`, se demuestran:
 2. Alcance exacto del mínimo cuando `R^6 = 2 * A / C6`.
 3. Barrera repulsiva de Pauli (`V(R) > 0` si `R^6 < A / C6`) y pozo atractivo de London
    (`V(R) < 0` si `R^6 > A / C6`).
-4. Criterio cuántico de de Boer: si la energía cinética de punto cero `E_zpe` supera
-   la profundidad `C6^2 / (4 * A)`, entonces `E_zpe + V(R) > 0` para todo `R > 0`.
+4. Criterio de de Boer (forma semiclásica): si una energía de punto cero `E_zpe`,
+   tratada como constante, supera la profundidad `C6^2 / (4 * A)`, entonces
+   `E_zpe + V(R) > 0` para todo `R ≠ 0`.
+
+**Alcance (declarado):** `V(R)` es la forma 12–6 de Lennard-Jones. El punto 4 es una
+cota semiclásica: en mecánica cuántica la energía de punto cero no es una constante
+aditiva, y el dímero He₂ real tiene un estado ligado muy débil. El teorema no niega eso;
+dice qué ocurre si `E_zpe` supera la profundidad del pozo.
 -/
 
 namespace NRS3.Helium
@@ -89,8 +95,8 @@ theorem londonPauli_neg_large_R {A C6 R : ℝ}
     field_simp [ne_of_gt hR6]
   linarith
 
-/-- Criterio de de Boer: si la energía de punto cero supera la profundidad del pozo,
-    la energía total permanece estrictamente positiva para todo `R ≠ 0`. -/
+/-- Criterio de de Boer (semiclásico): si la energía de punto cero, tratada como constante,
+    supera la profundidad del pozo, `E_zpe + V(R)` es estrictamente positiva para todo `R ≠ 0`. -/
 theorem de_boer_no_bound_state {A C6 R Ezpe : ℝ}
     (hA : 0 < A) (hR : R ≠ 0) (hdeboer : C6 ^ 2 / (4 * A) < Ezpe) :
     0 < Ezpe + londonPauli A C6 R := by

@@ -13,7 +13,12 @@ Teoremas verificados:
    `E_pp_diag l + E_pp_diag m + E_pp_diag n = Vppσ + 2 * Vppπ`
    para cualquier dirección unitaria `(l, m, n)`.
 2. Simetría del acoplamiento cruzado `p_α ↔ p_β`: `E_pp_off l m = E_pp_off m l`.
-3. Monotonía y positividad del decaimiento de Harrison para `R > 0`.
+3. Monotonía (`harrisonScale_antitone`) y positividad (`harrisonScale_pos`) del
+   decaimiento de Harrison.
+4. Antisimetría `s–p`: `E(p_α, s) = -E(s, p_α)` (`skPS_eq_neg_skSP`).
+5. Puente exacto Slater–Koster ↔ Vogl en el enlace del diamante (`c^2 = 1/3`):
+   `4 E(p_x,p_x) = Vxx`, `4 E(p_x,p_y) = Vxy`, y su inversión
+   `Vppπ = (Vxx - Vxy)/4`, `Vppσ = (Vxx + 2 Vxy)/4`.
 -/
 
 namespace NRS3.Materials
@@ -75,5 +80,60 @@ theorem harrisonScale_antitone {V₀ R₀ R₁ R₂ : ℝ}
   have hpos2 : 0 < R₀ / R₂ := div_pos hR0 hR2
   have hsq : (R₀ / R₂) ^ 2 < (R₀ / R₁) ^ 2 := by nlinarith
   exact mul_lt_mul_of_pos_left hsq hV
+
+/-- Positividad del decaimiento de Harrison para `V₀ > 0` y `R ≠ 0`. -/
+theorem harrisonScale_pos {V₀ R₀ R : ℝ} (hV : 0 < V₀) (hR0 : R₀ ≠ 0) (hR : R ≠ 0) :
+    0 < harrisonScale V₀ R₀ R := by
+  unfold harrisonScale
+  have : R₀ / R ≠ 0 := div_ne_zero hR0 hR
+  positivity
+
+/-- Elemento `p_α ↔ s`: por la paridad impar de `p`, `E(p_α, s) = -c * Vspσ`. -/
+def skPS (Vspσ c : ℝ) : ℝ := -(c * Vspσ)
+
+/-- Antisimetría `s–p`: `E(p_α, s) = -E(s, p_α)` con el mismo coseno director. -/
+theorem skPS_eq_neg_skSP (Vspσ c : ℝ) : skPS Vspσ c = -skSP Vspσ c := by
+  unfold skPS skSP
+  ring
+
+/-! ## Puente Slater–Koster ↔ Vogl (enlace tetraédrico del diamante)
+
+En la red diamante los cuatro primeros vecinos están en las direcciones
+`(±1, ±1, ±1) / √3`, así que cada coseno director cumple `c^2 = 1/3` y cada producto
+cruzado `c₁ c₂ = ±1/3`. Los parámetros de Vogl–Hjalmarson–Dow (1983) para sp3s* se
+definen como cuatro veces el elemento de un enlace:
+`Vxx = 4 E(p_x, p_x)` y `Vxy = 4 E(p_x, p_y)`. -/
+
+/-- Parámetro de Vogl `Vxx` en función de `Vppσ, Vppπ`. -/
+noncomputable def voglVxx (Vppσ Vppπ : ℝ) : ℝ := (4 / 3) * (Vppσ + 2 * Vppπ)
+
+/-- Parámetro de Vogl `Vxy` en función de `Vppσ, Vppπ`. -/
+noncomputable def voglVxy (Vppσ Vppπ : ℝ) : ℝ := (4 / 3) * (Vppσ - Vppπ)
+
+/-- Con `c^2 = 1/3`, cuatro veces el elemento diagonal es exactamente `Vxx`. -/
+theorem four_skPPDiag_diamond {Vppσ Vppπ c : ℝ} (hc : c ^ 2 = 1 / 3) :
+    4 * skPPDiag Vppσ Vppπ c = voglVxx Vppσ Vppπ := by
+  unfold skPPDiag voglVxx
+  rw [hc]
+  ring
+
+/-- Con `c₁ c₂ = 1/3`, cuatro veces el elemento cruzado es exactamente `Vxy`. -/
+theorem four_skPPOff_diamond {Vppσ Vppπ c₁ c₂ : ℝ} (hc : c₁ * c₂ = 1 / 3) :
+    4 * skPPOff Vppσ Vppπ c₁ c₂ = voglVxy Vppσ Vppπ := by
+  unfold skPPOff voglVxy
+  rw [hc]
+  ring
+
+/-- Inversión exacta: `Vppπ = (Vxx - Vxy) / 4`. -/
+theorem vppπ_of_vogl (Vppσ Vppπ : ℝ) :
+    Vppπ = (voglVxx Vppσ Vppπ - voglVxy Vppσ Vppπ) / 4 := by
+  unfold voglVxx voglVxy
+  ring
+
+/-- Inversión exacta: `Vppσ = (Vxx + 2 Vxy) / 4`. -/
+theorem vppσ_of_vogl (Vppσ Vppπ : ℝ) :
+    Vppσ = (voglVxx Vppσ Vppπ + 2 * voglVxy Vppσ Vppπ) / 4 := by
+  unfold voglVxx voglVxy
+  ring
 
 end NRS3.Materials

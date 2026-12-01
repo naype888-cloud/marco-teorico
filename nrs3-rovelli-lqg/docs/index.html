@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RS^N³ · Rovelli — area quanta and the localization ceiling</title>
+<meta name="description" content="The LQG area spectrum 8πγ lp²√(j(j+1)) is a ladder of isolated levels — no surface below one quantum. In RS^N³ the localization angle θ(ψ) is capped by arccos(1/C_N^∞) ≈ 28.30°; the ceiling is a limit no axis reaches. Horizon entropy by counting punctures fixes the Immirzi parameter.">
+<style>
+  :root { --bg: #fcfcfb; --panel: #fff; --ink: #0b0b0b; --ink2: #52514e; --muted: #8a8985;
+    --grid: #e4e3df; --blue: #2a78d6; --orange: #eb6834; --soft: rgba(235,104,52,.12); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111110; --panel: #191918; --ink: #f2f1ee; --ink2: #c4c3bf; --grid: #2c2b29;
+    --blue: #5b9be6; --orange: #f08a5d; --soft: rgba(240,138,93,.16); } }
+  :root[data-theme="dark"] { --bg: #111110; --panel: #191918; --ink: #f2f1ee; --ink2: #c4c3bf;
+    --grid: #2c2b29; --blue: #5b9be6; --orange: #f08a5d; --soft: rgba(240,138,93,.16); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; font-weight: 650; }
+  h2 { font-size: 1.1rem; margin: 26px 0 8px; font-weight: 620; }
+  .lead { color: var(--ink2); margin: 0 0 16px; max-width: 840px; }
+  .theme { float: right; font: inherit; font-size: .8rem; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--grid); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .controls { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+  @media (max-width: 700px) { .controls { grid-template-columns: 1fr; } }
+  .sl { display: flex; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+  .sl input { flex: 1; min-width: 0; accent-color: var(--blue); } .sl b { min-width: 4.5em; text-align: right; }
+  button { font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--grid); background: var(--panel); color: var(--ink); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--grid); border-radius: 10px; padding: 12px; }
+  .card h2 { font-size: .95rem; margin: 0 0 6px; font-weight: 600; color: var(--ink2); }
+  .legend { font-size: .8rem; color: var(--ink2); display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 4px; }
+  .sw { display: inline-block; width: 18px; border-top: 2.5px solid; vertical-align: middle; margin-right: 4px; }
+  canvas { width: 100%; display: block; }
+  #spec { aspect-ratio: 16 / 10; } #gauge { aspect-ratio: 16 / 10; } #lp { aspect-ratio: 16 / 3.6; }
+  .ok { color: var(--blue); font-weight: 650; }
+  .readout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  @media (max-width: 560px) { .readout { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--panel); border: 1px solid var(--grid); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: .78rem; color: var(--muted); } .stat .v { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .note { color: var(--ink2); font-size: .9rem; margin-top: 14px; max-width: 880px; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--grid); padding: 6px 10px; text-align: left; }
+  th { color: var(--ink2); font-weight: 600; }
+  code { font-size: .88em; } a { color: var(--blue); }
+  img.fig { width: 100%; border: 1px solid var(--grid); border-radius: 10px; margin: 6px 0; }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">Theme</button>
+  <h1>RS^N³ · Rovelli — area quanta and the localization ceiling</h1>
+  <p class="lead">In loop quantum gravity (Rovelli, <i>La realidad no es lo que parece</i>, Ch. 6)
+    a surface can only have area <code>A(j) = 8 π γ lp² √(j (j + 1))</code> with
+    <code>j ∈ ½ ℕ</code>: one puncture gives a ladder of separated levels, and no surface carries
+    a fraction of the lowest one. In RS^N³ this granularity is dimensional uncertainty: the RS^N
+    angle <code>θ_NRS(d) = arccos(1/C_N(d))</code> of an axis with <code>d</code> sites is
+    <code>0</code> for <code>d = 2, 3</code>, <code>7.43°</code> at <code>d = 4</code>, and grows toward
+    <code>arccos(1/C_N^∞) ≈ 28.30°</code> without ever reaching it.</p>
+
+  <div class="controls">
+    <button type="button" id="play" aria-label="Play">▶</button>
+    <label class="sl">spin j<input id="j" type="range" min="1" max="12" step="1" value="1"><b id="vj">½</b></label>
+    <label class="sl">sites d of the axis<input id="dd" type="range" min="0" max="1000" step="1" value="81"><b id="vd">4</b></label>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>The area spectrum of one puncture (units ℓ_P², γ = 1)</h2>
+      <div class="legend">
+        <span><span class="sw" style="border-color:var(--blue)"></span>area levels A(j)</span>
+        <span><span class="sw" style="border-color:var(--orange);border-top-style:dashed"></span>lowest level A(1/2) = 4π√3 ℓ_P²</span>
+        <span><span class="sw" style="border-color:var(--ink);border-top-style:dotted"></span>gap: no eigenvalues</span></div>
+      <canvas id="spec" aria-label="LQG area spectrum stem plot"></canvas></div>
+    <div class="card"><h2>θ_NRS(d) against the RS^N³ ceiling</h2>
+      <div class="legend">
+        <span><span class="sw" style="border-color:var(--blue)"></span>θ_NRS(d), exact (D37b)</span>
+        <span><span class="sw" style="border-color:var(--orange);border-top-style:dashed"></span>ceiling arccos(1/C_N^∞) ≈ 28.30°: limit, never attained</span></div>
+      <canvas id="gauge" aria-label="Localization angle gauge"></canvas></div>
+  </div>
+
+  <div class="readout" aria-live="polite">
+    <div class="stat"><div class="k">area A(j)</div><div class="v" id="ra">–</div></div>
+    <div class="stat"><div class="k">A(j) / A(1/2)</div><div class="v" id="rn">–</div></div>
+    <div class="stat"><div class="k">θ_NRS(d)</div><div class="v" id="rt">–</div></div>
+    <div class="stat"><div class="k">distance to the ceiling</div><div class="v" id="rd">–</div></div>
+  </div>
+
+  <h2>A link is a puncture</h2>
+  <div class="card">
+    <p class="lead" style="margin:0 0 8px">The puncture entropy is not a second entropy. Cut the path of RS^N³ after site
+      <code>c</code>: its <code>M</code> crossing links (blue arcs) are the states one quantum can take, as the
+      <code>2j + 1</code> states of a puncture of spin <code>j</code>. When <code>M = 2j + 1</code> the two counts are
+      the same number. On four sites, the cut after 0 has <code>M = 2</code>: a link is a spin-½ puncture, and under
+      the one Bekenstein–Hawking bridge of the base repository it has the area <code>A(1/2)</code> exactly at
+      <code>γ = log 2 / (π√3)</code>.</p>
+    <div class="controls">
+      <label class="sl">sites n + 1<input id="ln" type="range" min="4" max="14" step="1" value="4"><b id="vln">4</b></label>
+      <label class="sl">cut after c<input id="lc" type="range" min="0" max="2" step="1" value="0"><b id="vlc">0</b></label>
+      <label class="sl">quanta k<input id="lk" type="range" min="1" max="12" step="1" value="3"><b id="vlk">3</b></label>
+    </div>
+    <canvas id="lp" aria-label="The path, the cut and its crossing links"></canvas>
+    <div class="readout" aria-live="polite">
+      <div class="stat"><div class="k">M crossing links ↔ spin j = (M − 1)/2</div><div class="v" id="lm">–</div></div>
+      <div class="stat"><div class="k">S_cut = k log M</div><div class="v" id="lsc">–</div></div>
+      <div class="stat"><div class="k">S_punct = k log(2j + 1)</div><div class="v" id="lsp">–</div></div>
+      <div class="stat"><div class="k">link area a₀δ∞ / A(j) at γ_BH</div><div class="v" id="lar">–</div></div>
+    </div>
+  </div>
+
+  <h2>Results</h2>
+  <table>
+    <tr><th>Statement</th><th>Lean</th></tr>
+    <tr><td><code>A(j) = 8 π γ ℓ_P² √(j (j + 1))</code>, Immirzi <code>γ</code> generic</td><td><code>areaSpectrum</code></td></tr>
+    <tr><td>separated levels: <code>0 ≤ j &lt; k</code> gives <code>A(j) &lt; A(k)</code></td><td><code>areaSpectrum_strictMono</code></td></tr>
+    <tr><td>lowest level <code>A(1/2) = 4 π √3 γ ℓ_P²</code>, below every <code>j ≥ 1/2</code></td><td><code>areaSpectrum_half</code>, <code>areaSpectrum_min</code></td></tr>
+    <tr><td><code>n</code> punctures have area <code>≥ n · A(1/2)</code></td><td><code>surfaceArea_ge</code></td></tr>
+    <tr><td>entropy of <code>n</code> spin-<code>j</code> punctures <code>= log (2j + 1)ⁿ</code>, additive</td><td><code>punctureEntropy_eq_log_card</code>, <code>punctureEntropy_add</code></td></tr>
+    <tr><td><code>S = A / 4ℓ_P²</code> iff <code>γ = log 2 / (π √3)</code></td><td><code>bekensteinHawking_iff_immirzi</code></td></tr>
+    <tr><td><b>a link is a puncture</b>: with <code>M = 2j + 1</code>, the entropy of a cut is the puncture entropy</td><td><code>cutEntropy_eq_punctureEntropy</code></td></tr>
+    <tr><td>on four sites the cut at 0 has <code>M = 2</code>: <code>k</code> links are <code>k</code> spin-½ punctures</td><td><code>numCross_three_zero</code>, <code>cutEntropy_spin_half</code></td></tr>
+    <tr><td>under the base bridge <code>HBekensteinHawking</code> with <code>M = 2</code>, one link has the area <code>A(1/2)</code> at <code>γ = log 2/(π√3)</code></td><td><code>link_area_eq_puncture</code></td></tr>
+    <tr><td><code>θ_NRS(4) ≤ θ_NRS(d) &lt; arccos(1/C_N^∞)</code> for <code>d ≥ 4</code></td><td><code>angle_lt_ceiling</code></td></tr>
+    <tr><td>the ceiling is the limit and the supremum, never attained</td><td><code>tendsto_angle_ceiling</code>, <code>ceiling_isLUB</code>, <code>ceiling_not_attained</code></td></tr>
+  </table>
+  <p class="note">No axioms: every result depends only on <code>propext</code>,
+    <code>Classical.choice</code> and <code>Quot.sound</code>. The ceiling results are theorems of the
+    base repository (<code>D37b</code>, <code>D8</code>), imported, not declared.</p>
+
+  <h2>Scope</h2>
+  <p class="note">Proved here: the LQG area spectrum and puncture counting as stated, and the RS^N³
+    ceiling restated from the base repository. The RS^N³ core is the base repository and does not
+    depend on this page. The readings below — granularity as dimensional uncertainty, the graviton
+    at the ceiling — are <b>proposals</b>, not results of RS^N³: developing them is work for quantum
+    information and quantum gravity.</p>
+
+  <h2>In RS^N³ (proposal)</h2>
+  <p class="note">1. <b>Granularity = dimensional uncertainty</b>: the granularity of quantum
+    space is read as the dimensional uncertainty of <code>(T_d, P_d)</code>, measured by
+    <code>θ_NRS(d)</code>: <code>0</code> at <code>d = 2, 3</code>, <code>7.43°</code> at
+    <code>d = 4</code>, strictly below <code>arccos(1/C_N^∞) ≈ 28.30°</code> for every <code>d</code>.<br>
+    2. <b>Area quanta</b>: each puncture carries at least one lowest quantum <code>A(1/2)</code>; the
+    entropy is linear in the number of punctures, as the entropy of a cut in
+    <code>nrs3-defect-curvature</code> is linear in its δ∞ quanta (a reading, not a theorem here).<br>
+    3. <b>The graviton</b>: the maximally localized excitation has no finite-<code>d</code> state at the
+    ceiling; <code>arccos(1/C_N^∞)</code> is a limit, approached as <code>d → ∞</code> and never reached.</p>
+
+  <img class="fig" src="figures/rovelli_area_spectrum.png" alt="LQG area spectrum: isolated levels">
+  <img class="fig" src="figures/rovelli_theta_punctures.png"
+       alt="RS^N³ theta ceiling and puncture-counting entropy">
+
+  <p class="note">Source text: Carlo Rovelli, <i>La realidad no es lo que parece</i> (2017), Ch. 5
+    (quantum space-time), Ch. 6 (area and volume quanta, spin networks) and Ch. 10 (black-hole
+    entropy by counting punctures).</p>
+
+  <footer>NRS Noncommercial License 1.0.0 · Author: Eduardo Nava-Hernandez ·
+    <a href="https://github.com/naype888-cloud/nrs3-rovelli-lqg">github.com/naype888-cloud/nrs3-rovelli-lqg</a></footer>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const deg = (x) => x * 180 / Math.PI;
+  const CEIL = deg(Math.acos(1 / Math.sqrt(Math.PI ** 2 / 3 - 2))); // arccos(1 / C_infty)
+  // theta_NRS(d) = arccos(1 / C_N(d)), C_N(d)^2 in closed form (D8_Szego)
+  const thetaNRS = (d) => { const n = d + 1, t = Math.PI / n;
+    const c2 = 2 * (d - 1) / (n * Math.cos(t) ** 2) * (((n * n + 2) / 6) * Math.sin(t) ** 2 - 1);
+    return deg(Math.acos(Math.min(1, 1 / Math.sqrt(c2)))); };
+  const dOf = (u) => Math.round(2 * Math.pow(5000, u / 1000)); // slider 0..1000 -> d = 2..10000
+  const A = (j) => 8 * Math.PI * Math.sqrt(j * (j + 1)); // units lp^2, gamma = 1
+  const JMIN = A(0.5), JMAX = 6.5;
+  let js = 1, du = 81, playing = false, last = 0, acc = 0;
+
+  function setup(c) {
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, r.width, r.height];
+  }
+
+  function drawSpec() {
+    const [g, w, h] = setup($("spec")), L = 52, R = 12, T = 14, B = 34, W = w - L - R, H = h - T - B;
+    const X = (j) => L + j / JMAX * W, Y = (a) => T + (1 - a / A(JMAX) / 1.05) * H;
+    g.strokeStyle = css("--grid"); g.fillStyle = css("--muted"); g.font = "12px system-ui, sans-serif";
+    for (let a = 0; a <= A(JMAX); a += 50) { g.beginPath(); g.moveTo(L, Y(a)); g.lineTo(L + W, Y(a)); g.stroke();
+      g.fillText(a.toFixed(0), 14, Y(a) + 4); }
+    for (let j = 0.5; j <= JMAX; j += 1) { g.beginPath(); g.moveTo(X(j), T); g.lineTo(X(j), T + H); g.stroke();
+      g.fillText(j.toFixed(1), X(j) - 8, T + H + 18); }
+    // forbidden band below the minimal quantum
+    g.fillStyle = css("--soft"); g.fillRect(L, Y(JMIN), W, T + H - Y(JMIN));
+    g.strokeStyle = css("--orange"); g.lineWidth = 2; g.setLineDash([7, 5]); g.beginPath();
+    g.moveTo(L, Y(JMIN)); g.lineTo(L + W, Y(JMIN)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = css("--orange"); g.fillText("lowest level A(1/2) = 4π√3 ℓ_P²", L + 6, Y(JMIN) - 6);
+    // levels: isolated stems; the gap between consecutive levels is dotted
+    const sel = js / 2;
+    for (let j = 0.5; j <= 6; j += 0.5) {
+      const on = Math.abs(j - sel) < 1e-9;
+      if (j < 6) { g.strokeStyle = css("--ink"); g.lineWidth = 1; g.setLineDash([2, 3]);
+        g.beginPath(); g.moveTo(X(j), Y(A(j))); g.lineTo(X(j + 0.5), Y(A(j))); g.stroke(); g.setLineDash([]); }
+      g.strokeStyle = css("--blue"); g.lineWidth = on ? 3 : 1.6;
+      g.beginPath(); g.moveTo(X(j), Y(0)); g.lineTo(X(j), Y(A(j))); g.stroke();
+      g.fillStyle = on ? css("--orange") : css("--blue");
+      g.beginPath(); g.arc(X(j), Y(A(j)), on ? 7 : 4.5, 0, 2 * Math.PI); g.fill();
+    }
+    g.fillStyle = css("--ink2"); g.font = "12.5px system-ui, sans-serif";
+    g.fillText("no surface below the first rung", L + 6, T + H - 10);
+  }
+
+  function drawGauge() {
+    const [g, w, h] = setup($("gauge")), cx = w / 2, cy = h * 0.78, S = Math.min(w / 2.3, h * 0.72);
+    const a0 = Math.PI, a1 = 0; // half disc, 0..90 deg left to right
+    const P = (deg) => { const a = a0 + (deg / 90) * (a1 - a0);
+      return [cx + S * Math.cos(a), cy - S * Math.sin(a)]; };
+    // forbidden region above the ceiling
+    g.beginPath(); g.moveTo(cx, cy);
+    for (let d = CEIL; d <= 90.01; d += 1) { const p = P(d); g.lineTo(p[0], p[1]); }
+    g.closePath(); g.fillStyle = css("--soft"); g.fill();
+    // arc ticks
+    g.strokeStyle = css("--grid"); g.lineWidth = 1; g.font = "11px system-ui, sans-serif";
+    for (let d = 0; d <= 90; d += 15) { const p = P(d), q = P(d);
+      g.beginPath(); g.moveTo(cx + (p[0] - cx) * 0.92, cy + (p[1] - cy) * 0.92);
+      g.lineTo(q[0], q[1]); g.stroke();
+      g.fillStyle = css("--muted"); g.fillText(d + "°", cx + (p[0] - cx) * 1.08 - 10, cy + (p[1] - cy) * 1.08 + 4); }
+    // ceiling
+    g.strokeStyle = css("--orange"); g.lineWidth = 2; g.setLineDash([7, 5]);
+    g.beginPath(); g.moveTo(cx, cy); const pc = P(CEIL); g.lineTo(pc[0], pc[1]); g.stroke(); g.setLineDash([]);
+    g.fillStyle = css("--orange"); g.fillText("ceiling ≈ 28.30°", Math.max(4, pc[0] - 96), pc[1] - 8);
+    // the axis with d sites
+    const dd = dOf(du), th = thetaNRS(dd), p = P(th);
+    g.strokeStyle = css("--blue"); g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(p[0], p[1]); g.stroke();
+    g.fillStyle = css("--blue"); g.beginPath(); g.arc(p[0], p[1], 6, 0, 2 * Math.PI); g.fill();
+    g.fillStyle = css("--ink2"); g.textAlign = "center"; g.fillText("θ_NRS(" + dd + ") = " + th.toFixed(3) + "°", cx, cy + 20);
+    g.textAlign = "start";
+  }
+
+  function update() {
+    drawSpec(); drawGauge();
+    const j = js / 2, a = A(j);
+    const dd = dOf(du), th = thetaNRS(dd);
+    $("ra").textContent = a.toFixed(2) + " ℓ_P²";
+    $("rn").textContent = (a / JMIN).toFixed(3);
+    $("rt").textContent = th.toFixed(3) + "°";
+    $("rd").textContent = (CEIL - th).toFixed(3) + "° > 0";
+    $("vd").textContent = dd;
+    $("vj").textContent = (j % 1 === 0) ? j.toFixed(0) : (j < 1 ? "" : Math.floor(j)) + "½";
+  }
+
+  function tick(ts) {
+    const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts;
+    if (playing) { du = (du + dt * 120) % 1001; $("dd").value = du; acc += dt;
+      if (acc > 0.7) { acc = 0; js = js % 12 + 1; $("j").value = js; } }
+    update(); requestAnimationFrame(tick);
+  }
+
+  $("j").addEventListener("input", (e) => { js = +e.target.value; });
+  $("dd").addEventListener("input", (e) => { du = +e.target.value; });
+  $("play").addEventListener("click", (e) => { playing = !playing;
+    e.target.textContent = playing ? "❚❚" : "▶";
+    e.target.setAttribute("aria-label", playing ? "Pause" : "Play"); });
+  $("theme").addEventListener("click", () => { const r = document.documentElement,
+    dk = matchMedia("(prefers-color-scheme: dark)").matches;
+    r.dataset.theme = (r.dataset.theme || (dk ? "dark" : "light")) === "dark" ? "light" : "dark"; });
+  requestAnimationFrame(tick);
+
+  // ---------------- a link is a puncture ----------------
+  (() => {
+    let ln = 3, lc = 0, lk = 3;
+    const cross = (n, c) => { const L = []; for (let a = 0; a <= n; a++) for (let b = 0; b <= n; b++) if (a <= c && c < b && a + 2 <= b) L.push([a, b]); return L; };
+    function drawLP() {
+      const c = document.getElementById("lp"), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+      const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); const w = r.width, h = r.height;
+      const col = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const pad = 22, dx = (w - 2 * pad) / ln, y0 = h - 26, L = cross(ln, lc);
+      for (const [a, b] of L) { const rr = (b - a) * dx / 2; x.strokeStyle = col("--blue"); x.globalAlpha = .55; x.lineWidth = 1.6;
+        x.beginPath(); x.ellipse(pad + a * dx + rr, y0, rr, Math.min(rr * .5, y0 - 10), 0, Math.PI, 2 * Math.PI); x.stroke(); }
+      x.globalAlpha = 1; x.strokeStyle = col("--ink2"); x.lineWidth = 2; x.beginPath(); x.moveTo(pad, y0); x.lineTo(pad + ln * dx, y0); x.stroke();
+      x.strokeStyle = col("--orange"); x.setLineDash([5, 4]); x.lineWidth = 1.4;
+      x.beginPath(); x.moveTo(pad + (lc + .5) * dx, 4); x.lineTo(pad + (lc + .5) * dx, h - 4); x.stroke(); x.setLineDash([]);
+      for (let i = 0; i <= ln; i++) { x.fillStyle = col("--panel"); x.strokeStyle = col("--ink"); x.lineWidth = 1.3;
+        x.beginPath(); x.arc(pad + i * dx, y0, 4.5, 0, 2 * Math.PI); x.fill(); x.stroke();
+        x.fillStyle = col("--muted"); x.font = "10px system-ui"; x.textAlign = "center"; x.fillText(i, pad + i * dx, y0 + 17); }
+      const M = L.length, j = (M - 1) / 2, sc = lk * Math.log(M), sp = lk * Math.log(2 * j + 1);
+      const gBH = Math.log(2) / (Math.PI * Math.sqrt(3)), Aj = 8 * Math.PI * gBH * Math.sqrt(j * (j + 1)), link = 4 * Math.log(M);
+      const half = (v) => Number.isInteger(v) ? `${v}` : `${2 * v}/2`;
+      document.getElementById("lm").textContent = `${M} ↔ j = ${half(j)}`;
+      document.getElementById("lsc").textContent = sc.toFixed(4);
+      document.getElementById("lsp").textContent = sp.toFixed(4);
+      const ratio = M >= 2 ? link / Aj : NaN;
+      document.getElementById("lar").innerHTML = Number.isNaN(ratio) ? "–" : (Math.abs(ratio - 1) < 1e-12 ? '<span class="ok">1 (exact)</span>' : ratio.toFixed(4));
+      document.getElementById("vln").textContent = ln + 1; document.getElementById("vlc").textContent = lc; document.getElementById("vlk").textContent = lk;
+    }
+    const on = (id, f) => document.getElementById(id).addEventListener("input", (e) => { f(+e.target.value); drawLP(); });
+    on("ln", (v) => { ln = v - 1; const cc = document.getElementById("lc"); cc.max = ln - 2; if (lc > ln - 2) { lc = ln - 2; cc.value = lc; } });
+    on("lc", (v) => { lc = v; }); on("lk", (v) => { lk = v; });
+    document.getElementById("theme").addEventListener("click", () => setTimeout(drawLP, 0));
+    window.addEventListener("resize", drawLP); drawLP();
+  })();
+})();
+</script>
+</body>
+</html>

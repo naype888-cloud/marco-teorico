@@ -1,30 +1,33 @@
 import Mathlib.Tactic
 
 /-!
-# TotalEnergyRepulsion — Energía total Tight-Binding + potencial repulsivo (TBTE / DFTB)
+# TotalEnergyRepulsion — Modelo de pares banda + repulsión (forma Harrison / Lennard-Jones)
 
-Formalización de la energía total:
-`E_tot(R) = E_band(R) + V_rep(R)`
-con `V_rep(R) = A / R^12` (`A > 0`, barrera repulsiva nuclear/Pauli) y cota de banda
-`E_band(R) ≥ -B / R^2` (decaimiento tipo Harrison `B ≥ 0`).
+Modelo de energía de un par a separación `R`:
+`E(R) = A / R^12 - B / R^2`
+con `A > 0` (repulsión de corto alcance) y `B ≥ 0` (atracción de banda con escala de
+Harrison `1 / R^2`).
+
+**Alcance (declarado):** esta es una forma modelo de dos parámetros. No es el potencial
+repulsivo de DFTB, que en la práctica se ajusta por *splines* contra cálculos de referencia.
+Los teoremas valen para cualesquiera `A, B` con los signos indicados.
 
 Teoremas verificados:
-1. **No-colapso nuclear (`tb_no_collapse`):** si `0 < R` y `R^10 < A / B` (con `A, B > 0`),
-   entonces `E_tot(R) > 0`, impidiendo que dos núcleos colapsen a `R → 0⁺`.
-2. **Estabilidad global (`tb_bounded_below`):** identidad algebraica / cota que garantiza
-   que la competencia entre banda atractiva (`-B/R²`) y repulsión (`A/R¹²`) permanece acotada
-   inferiormente para todo `R > 0`.
+1. `tb_no_collapse`: si `0 < R` y `R^10 < A / B`, entonces `E(R) > 0`.
+2. `tb_binding_region`: si `0 < R` y `A / B < R^10`, entonces `E(R) < 0`.
+3. `tb_bounded_for_large_R`: si `1 ≤ R`, entonces `-B ≤ E(R)`.
+4. `tb_bounded_below`: cota inferior **global** con constante explícita:
+   `-(B * max 1 (B / A)) ≤ E(R)` para todo `R ≠ 0`.
 -/
 
 namespace NRS3.Materials
 
-/-- Energía total mínima de un enlace con banda atractiva tipo Harrison `-B / R²`
-    y repulsión corta `A / R¹²`. -/
+/-- Energía de un par: repulsión `A / R^12` menos atracción de banda `B / R^2`. -/
 noncomputable def totalEnergyPair (A B R : ℝ) : ℝ :=
   A / R ^ 12 - B / R ^ 2
 
-/-- **No-colapso nuclear:** para distancias cortas (`0 < R` y `R^10 < A / B`),
-    la repulsión domina estrictamente la atracción de banda (`E_tot(R) > 0`). -/
+/-- **No-colapso:** a distancias cortas (`0 < R`, `R^10 < A / B`) la repulsión domina
+    estrictamente a la atracción de banda. -/
 theorem tb_no_collapse {A B R : ℝ}
     (hB : 0 < B) (hR : 0 < R) (hlt : R ^ 10 < A / B) :
     0 < totalEnergyPair A B R := by
@@ -42,8 +45,7 @@ theorem tb_no_collapse {A B R : ℝ}
     field_simp [ne_of_gt hR2, ne_of_gt hR10]
   linarith
 
-/-- **Pozo atractivo de enlace:** para `R^10 > A / B`, la energía total es negativa,
-    garantizando la existencia de una región enlazante frente al régimen repulsivo. -/
+/-- **Región enlazante:** para `A / B < R^10` la energía del par es negativa. -/
 theorem tb_binding_region {A B R : ℝ}
     (hB : 0 < B) (hR : 0 < R) (hgt : A / B < R ^ 10) :
     totalEnergyPair A B R < 0 := by
@@ -61,9 +63,7 @@ theorem tb_binding_region {A B R : ℝ}
     field_simp [ne_of_gt hR2, ne_of_gt hR10]
   linarith
 
-/-- **Estabilidad / acotación inferior global:** para todo `R ≠ 0`, `A > 0` y `B ≥ 0`,
-    `totalEnergyPair A B R ≥ -B` cuando `R ≥ 1`, y en general `-(B * R⁻¹⁰)` está acotada
-    porque en `R < 1` domina `A/R¹²` y en `R ≥ 1` la banda no cae por debajo de `-B`. -/
+/-- **Cota a distancias grandes:** si `1 ≤ R`, entonces `-B ≤ E(R)`. -/
 theorem tb_bounded_for_large_R {A B R : ℝ}
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hR : 1 ≤ R) :
     -B ≤ totalEnergyPair A B R := by
@@ -73,5 +73,34 @@ theorem tb_bounded_for_large_R {A B R : ℝ}
   have h1 : B / R ^ 2 ≤ B := div_le_self hB hR2
   have h2 : 0 ≤ A / R ^ 12 := div_nonneg hA hR12.le
   linarith
+
+/-- Reescritura en la variable `u = (R^2)⁻¹`: `E(R) = A u^6 - B u`. -/
+theorem totalEnergyPair_eq_inv_sq (A B R : ℝ) :
+    totalEnergyPair A B R = A * ((R ^ 2)⁻¹) ^ 6 - B * (R ^ 2)⁻¹ := by
+  unfold totalEnergyPair
+  ring
+
+/-- **Cota inferior global:** para `A > 0`, `B ≥ 0` y todo `R ≠ 0`,
+    `-(B * max 1 (B / A)) ≤ E(R)`. La constante es explícita y no usa raíces. -/
+theorem tb_bounded_below {A B R : ℝ} (hA : 0 < A) (hB : 0 ≤ B) (hR : R ≠ 0) :
+    -(B * max 1 (B / A)) ≤ totalEnergyPair A B R := by
+  rw [totalEnergyPair_eq_inv_sq]
+  have hs : 0 < R ^ 2 := by positivity
+  set u : ℝ := (R ^ 2)⁻¹ with hu
+  have hu0 : 0 < u := inv_pos.mpr hs
+  set K : ℝ := max 1 (B / A) with hK
+  have hK1 : 1 ≤ K := le_max_left _ _
+  have hKB : B / A ≤ K := le_max_right _ _
+  have hBK : 0 ≤ B * K := mul_nonneg hB (by linarith)
+  rcases le_or_gt u K with huK | huK
+  · have h6 : 0 ≤ A * u ^ 6 := by positivity
+    have hBu : B * u ≤ B * K := mul_le_mul_of_nonneg_left huK hB
+    linarith
+  · have hu1 : 1 ≤ u := le_trans hK1 huK.le
+    have h4 : 1 ≤ u ^ 4 := one_le_pow₀ hu1
+    have hBA : B < u * A := (div_lt_iff₀ hA).mp (lt_of_le_of_lt hKB huK)
+    have hAu5 : B ≤ A * u ^ 5 := by nlinarith
+    have hnn : 0 ≤ A * u ^ 6 - B * u := by nlinarith
+    linarith
 
 end NRS3.Materials

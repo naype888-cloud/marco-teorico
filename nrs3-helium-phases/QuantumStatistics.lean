@@ -12,8 +12,11 @@ Teoremas demostrados:
 1. Exclusión de Pauli en Fermi–Dirac: `0 < fermiDirac x < 1` para todo `x : ℝ`.
 2. Positividad de Bose–Einstein para `x > 0` (`ε > μ`).
 3. Jerarquía estadística: `fermiDirac x < boseEinstein x` para todo `x > 0`.
-4. No acotación de Bose–Einstein cuando `x → 0⁺` (base analítica de la condensación
-   macroscópica de bosones al estado fundamental).
+4. No acotación de Bose–Einstein cuando `x → 0⁺`.
+
+**Alcance (declarado):** el punto 4 es un ingrediente analítico de la condensación de
+Bose–Einstein (la ocupación del estado fundamental no tiene cota cuando `μ → ε₀⁻`);
+no es una demostración de la condensación ni de la superfluidez del ⁴He.
 -/
 
 namespace NRS3.Helium

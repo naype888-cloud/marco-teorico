@@ -21,8 +21,16 @@ Empaquetado unificado de los módulos de **contrafuerte** que sostienen la caden
 | 25 | [`nrs3-cube`](./nrs3-cube/) | Cubo canónico NRS³ | 0 | 0 |
 | 26 | [`nrs3-dark`](./nrs3-dark/) | Sector oscuro / fluctuación | 4 | 0 |
 | 27 | [`nrs3-variations`](./nrs3-variations/) | Cálculo variacional discreto | 0 | 0 |
+| 28 | [`BACQM-NRS3`](./BACQM-NRS3/) | Archivo histórico fundador | 0 | 2 |
+| — | [`nrs3-bekenstein`](./nrs3-bekenstein/) | Cota de entropía de Bekenstein (fusionado en 06/07) | 6 | 0 |
+| — | [`nrs3-de-sitter`](./nrs3-de-sitter/) | Horizonte de de Sitter y pares `+/-` (fusionado en 06) | 7 | 2 |
+| — | [`nrs3-rovelli-lqg`](./nrs3-rovelli-lqg/) | Gravedad cuántica de bucles LQG (fusionado en 06) | 8 | 3 |
+| — | [`nrs3-landauer-carnot`](./nrs3-landauer-carnot/) | Costo mínimo de borrado Landauer–Carnot (fusionado en 07) | 7 | 4 |
+| — | [`lean4-commits`](./lean4-commits/) | Índice histórico de commits Lean 4 / Physlib | 0 | 0 |
+| — | [`nrs3-helium-phases`](./nrs3-helium-phases/) | Fases de helio: London–Pauli, estadística cuántica | 4 | 0 |
+| — | [`nrs3-tb-materials`](./nrs3-tb-materials/) | Materiales tight-binding: Slater–Koster, Hubbard SCC | 4 | 0 |
 
-**Total:** 13 módulos · 236 archivos `.lean` · 22 scripts `.py`.
+**Total:** 21 módulos · 272 archivos `.lean` · 33 scripts `.py`.
 
 ---
 

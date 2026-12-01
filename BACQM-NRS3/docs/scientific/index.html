@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem atlas — BACQM-RS^N³</title>
+<meta name="description" content="Nine results on the three-torus, each stated as in its Lean 4 source, with its declarations and status.">
+<link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BACQM-RS^N³">
+<meta property="og:title" content="Theorem atlas — BACQM-RS^N³">
+<meta property="og:description" content="Nine results on the three-torus, each stated as in its Lean 4 source, with its declarations and status.">
+<meta property="og:url" content="https://naype888-cloud.github.io/BACQM-NRS3/scientific/index.html">
+<meta property="og:image" content="https://naype888-cloud.github.io/BACQM-NRS3/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../shared/js/theme.js?v=20261022c" data-toggle></script>
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<link rel="stylesheet" href="../shared/css/scientific.css?v=20261022d">
+<link rel="stylesheet" href="../shared/css/site.css?v=20261022d">
+</head>
+<body>
+<div class="wrap narrow">
+  <nav class="bar" aria-label="Site">
+    <a class="brand" href="../">BACQM-RS^N³<span class="sect"> · Theorem atlas</span></a>
+    <a class="pill" href="../didactic/">Didactic ↗</a>
+    <button class="pill" id="theme" type="button" aria-label="Toggle dark mode">Theme</button>
+  </nav>
+
+  <h1>Theorem atlas</h1>
+  <p class="scope"><code>T³ = dx × dy × dz</code>, each axis a ring <code>ZMod d</code> with closed transport <code>T° = (J − I)/2</code>
+    and position <code>P</code>; <code>R³</code> opens every axis, the fibred box and <code>T³ × w</code> add a closed fibre <code>w</code> of three positions. Lean 4, standard axioms. Each entry states the result as the source does; the page behind it gives definitions, hypotheses and declarations.</p>
+
+  <ol class="path">
+    <li class="stop"><span class="n">1</span>
+      <h2>Uncertainty relation / covariance determinant</h2>
+      <div class="fact">For every unit state, <code>det Σ ≥ |det Ω|</code>; strict when the three axes are in band; <code>det Σ = (125/64)|det Ω|</code> at the maximal current state. Position events: <code>rate_j = F_{j−1} − F_j</code>, <code>Σ rate = 0</code>, <code>rate_j² ≤ 4 Var T° · p_j(1 − p_j)</code> on all four spaces.</div>
+      <div class="go"><code class="lean">TorusStrict.robertson_det_torus_lt</code><code class="lean">Torus.det_covMatrix_maxState</code><code class="lean">SiteEvents.rate_site_sq_le</code>
+        <a href="01-uncertainty.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">2</span>
+      <h2>Light share / dark share</h2>
+      <div class="fact"><code>lightShare + darkShare = 1</code> on every axis; <code>darkShare &gt; 0</code> in band; <code>4/5</code> and <code>1/5</code> at the maximal current state.</div>
+      <div class="go"><code class="lean">TorusDark.lightShare_add_darkShare</code><code class="lean">TorusDark.lightShare_maxState</code>
+        <a href="02-light-dark.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">3</span>
+      <h2>Boundary entropy / area law</h2>
+      <div class="fact">The cut <code>{x ≤ c}</code> has <code>2·dy·dz</code> crossing steps; <code>S = 2·dy·dz·log 2</code>, independent of <code>dx</code> and <code>c</code>; <code>Hₛ d ≤ S</code>.</div>
+      <div class="go"><code class="lean">TorusArea.cutEntropy_eq</code><code class="lean">TorusBekenstein.bekenstein_bound</code>
+        <a href="03-boundary-entropy.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">4</span>
+      <h2>Saturation / uniform field</h2>
+      <div class="fact"><code>Hₛ d = S</code> iff <code>d</code> is uniform; then each step is open with probability <code>1/2</code> and the mean field is half the open field. The boundary bits are commuting events: a Kolmogorov space on every cut.</div>
+      <div class="go"><code class="lean">TorusSaturation.saturated_iff_uniform</code><code class="lean">TorusDarkFoam.meanField_uniform</code><code class="lean">EventsTopology.openEvent_comm</code>
+        <a href="04-saturation.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">5</span>
+      <h2>Bakry–Émery curvature / Ricci lower bound</h2>
+      <div class="fact">The path is <code>CD(0, 2)</code>; <code>T³</code> with sides <code>≥ 5</code> has no positive curvature bound; the 16-cell has <code>K = 4</code>.</div>
+      <div class="go"><code class="lean">TorusBochner.not_curvature_pos</code><code class="lean">BochnerCurvature.cell16_curvature</code>
+        <a href="05-curvature.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">6</span>
+      <h2>Lorentz cone / admissible cone</h2>
+      <div class="fact">The axis vector of every state lies in the closed future cone; it is timelike in band.</div>
+      <div class="go"><code class="lean">TorusCone.axisVector_mem_futureCone</code><code class="lean">TorusCone.timelike_of_band</code>
+        <a href="06-lorentz-cone.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">7</span>
+      <h2>Dirac operator / doubler modes</h2>
+      <div class="fact">For the staggered operator <code>D_m² = T_x² + T_y² + T_z² + m²</code>; on even sizes the eight waves <code>(±i)ˣ(±i)ʸ(±i)ᶻ</code> are zero modes of <code>D₀</code>. On <code>T³ × w</code>, <code>D₄² = T_x² + T_y² + T_z² + T°_w²</code>: every eigenvalue has <code>|E| ≥ ½</code> and every eigenvector moves at most at <code>1/φ</code> on each axis.</div>
+      <div class="go"><code class="lean">TorusDirac3.dirac3_wave</code><code class="lean">TorusFiberDirac.abs_energy_ge</code><code class="lean">TorusFiberDirac.abs_velocity_le_inv_goldenRatio_axes</code>
+        <a href="07-dirac.html">Page →</a><span class="chip lean">Lean</span></div></li>
+
+    <li class="stop"><span class="n">8</span>
+      <h2>Einstein / Unruh flow</h2>
+      <div class="fact">With <code>η = 1/(4ℓ_P²)</code> on every cut, the Clausius relation on each light sheet gives <code>R_kk = 8πℓ_P² T_kk</code>; with the Bianchi identity, <code>Ric − ½R g + Λ g = 8πℓ_P² T</code>.</div>
+      <div class="go"><code class="lean">CutEinstein.clausius_torus</code><code class="lean">CutEinstein.einstein_cut</code>
+        <a href="08-einstein-unruh.html">Page →</a><span class="chip cond">Lean · conditional</span></div></li>
+
+    <li class="stop"><span class="n">9</span>
+      <h2>Boundary light below capacity / layered boundaries</h2>
+      <div class="fact">Under <code>HWhiteBall</code>, <code>0 &lt; lightShare d ↔ d ≠ uniform</code>; each face of a wall of <code>T³</code> extends in <code>2^(|C|·dy·dz)</code> ways through the walls of <code>C</code> behind it; a full ball shows a full face; under <code>HStack</code>, <code>⌈S/ε⌉</code> layers fill the face.</div>
+      <div class="go"><code class="lean">HWhiteBall.lightShare_pos_iff</code><code class="lean">TorusLayers.card_interiors_torus</code><code class="lean">TorusLayers.face_uniform</code><code class="lean">HStack.dark_ceil</code>
+        <a href="09-white-ball.html">Page →</a><span class="chip lean">Lean</span><span class="chip bridge">Declared hypothesis</span></div></li>
+  </ol>
+
+  <div class="legend">
+    <div><span class="chip lean">Lean</span> exact theorem, standard axioms</div>
+    <div><span class="chip cond">Lean · conditional</span> theorem with its physical hypotheses stated</div>
+    <div><span class="chip bridge">Declared hypothesis</span> a structure in Lean; its consequences proved, its satisfiability shown</div>
+  </div>
+
+  <footer>Sources: <a href="https://github.com/naype888-cloud/nrs3-tritoro">nrs3-tritoro</a> ·
+    <a href="https://github.com/naype888-cloud/nrs3-hopf">nrs3-hopf</a> ·
+    <a href="https://github.com/naype888-cloud/nrs3-dark">nrs3-dark</a> ·
+    <a href="https://github.com/naype888-cloud/nrs3-uncertainty-cone">nrs3-uncertainty-cone</a> ·
+    <a href="https://github.com/naype888-cloud/nava-robertson-schrodinger">nava-robertson-schrodinger</a><br>
+    NRS Noncommercial License 1.0.0</footer>
+</div>
+</body>
+</html>
