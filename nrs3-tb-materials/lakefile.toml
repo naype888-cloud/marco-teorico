@@ -1,0 +1,13 @@
+name = "NRS3TBMaterials"
+defaultTargets = ["NRS3TBMaterials"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.35.0"
+
+[[lean_lib]]
+name = "NRS3TBMaterials"
